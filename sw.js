@@ -1,5 +1,5 @@
 /* Service worker do app Notas — offline depois da primeira visita. */
-const CACHE = 'notas-v1';
+const CACHE = 'notas-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -19,15 +19,16 @@
       --panel: #ece6da;
       --surface: #fffdf8;
       --text: #2b2822;
-      --muted: #8b8270;
+      --muted: #6f6657;
       --line: #e0d8c8;
       --hover: rgba(70, 50, 20, .06);
-      --accent: #c25a22;
-      --accent-2: #a84a18;
+      --accent: #b8531c;
+      --accent-2: #9d4415;
       --accent-soft: #f7e3d4;
       --on-accent: #ffffff;
       --danger: #c8402f;
-      --danger-2: #b13526;
+      --danger-btn: #c8402f;
+      --danger-btn-2: #b13526;
       --ok: #3f9e73;
       --shadow: 0 1px 2px rgba(70, 50, 20, .05), 0 10px 28px rgba(70, 50, 20, .09);
       --shadow-sm: 0 1px 2px rgba(70, 50, 20, .06), 0 2px 8px rgba(70, 50, 20, .05);
@@ -42,15 +43,16 @@
       --panel: #131210;
       --surface: #23211d;
       --text: #ece7dc;
-      --muted: #9b9381;
+      --muted: #a69d8b;
       --line: #322e27;
       --hover: rgba(255, 255, 255, .06);
       --accent: #f09055;
       --accent-2: #ffa36c;
       --accent-soft: #3a291d;
       --on-accent: #231206;
-      --danger: #d9533f;
-      --danger-2: #c44532;
+      --danger: #e06a55;
+      --danger-btn: #c44532;
+      --danger-btn-2: #b53c2b;
       --ok: #58bb8a;
       --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 32px rgba(0, 0, 0, .45);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4), 0 2px 10px rgba(0, 0, 0, .3);
@@ -123,6 +125,48 @@
     }
     .brand-badge svg { width: 17px; height: 17px; }
     .head-actions { display: flex; align-items: center; gap: 2px; }
+    .lang-wrap { position: relative; display: flex; }
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 40;
+      min-width: 196px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .lang-menu button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: .86rem;
+      text-align: left;
+      padding: 9px 32px 9px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+    }
+    .lang-menu button:hover { background: var(--hover); }
+    .lang-menu button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+    .lang-menu button[aria-checked="true"] { color: var(--accent); font-weight: 650; }
+    .lang-menu button[aria-checked="true"]::after {
+      content: "✓";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: .8rem;
+      font-weight: 700;
+    }
 
     .icon-btn {
       appearance: none;
@@ -210,7 +254,7 @@
       outline: none;
       transition: border-color .15s ease, box-shadow .15s ease, background-color .25s ease;
     }
-    .search-input::placeholder { color: var(--muted); opacity: .85; }
+    .search-input::placeholder { color: var(--muted); opacity: 1; }
     .search-input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
@@ -305,7 +349,6 @@
       margin-top: 6px;
       font-size: .72rem;
       color: var(--muted);
-      opacity: .85;
       letter-spacing: .01em;
     }
     .list-empty {
@@ -390,8 +433,8 @@
     .btn:active { transform: scale(.97); }
     .btn.primary { background: var(--accent); color: var(--on-accent); }
     .btn.primary:hover { background: var(--accent-2); }
-    .btn.danger { background: var(--danger); color: #fff; }
-    .btn.danger:hover { background: var(--danger-2); }
+    .btn.danger { background: var(--danger-btn); color: #fff; }
+    .btn.danger:hover { background: var(--danger-btn-2); }
     .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
     .btn.ghost:hover { background: var(--hover); }
 
@@ -463,7 +506,7 @@
       letter-spacing: -.028em;
       line-height: 1.2;
     }
-    .ed-title::placeholder { color: var(--muted); opacity: .5; }
+    .ed-title::placeholder { color: var(--muted); opacity: .8; }
     .ed-meta {
       margin-top: 10px;
       font-size: .8rem;
@@ -486,7 +529,7 @@
       font-size: 1.07rem;
       line-height: 1.8;
     }
-    .ed-body::placeholder { color: var(--muted); opacity: .65; font-style: italic; }
+    .ed-body::placeholder { color: var(--muted); opacity: .85; font-style: italic; }
     .ed-foot {
       display: flex;
       align-items: center;
@@ -638,6 +681,15 @@
           <span>Notas</span>
         </div>
         <div class="head-actions">
+          <div class="lang-wrap">
+            <button class="icon-btn" id="langBtn" type="button" title="Idioma" aria-label="Idioma"
+                    aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"></button>
+            <div class="lang-menu" id="langMenu" role="menu" aria-label="Idioma" hidden>
+              <button type="button" role="menuitemradio" data-lang="pt-BR" aria-checked="false" lang="pt-BR">Português (Brasil)</button>
+              <button type="button" role="menuitemradio" data-lang="en" aria-checked="false" lang="en">English</button>
+              <button type="button" role="menuitemradio" data-lang="es" aria-checked="false" lang="es">Español</button>
+            </div>
+          </div>
           <button class="icon-btn" id="themeBtn" type="button" title="Alternar tema" aria-label="Alternar tema"></button>
           <button class="icon-btn" id="exportBtn" type="button" title="Exportar backup" aria-label="Exportar backup"></button>
           <button class="icon-btn" id="importBtn" type="button" title="Importar backup" aria-label="Importar backup"></button>
@@ -646,7 +698,7 @@
 
       <button class="new-btn" id="newBtn" type="button">
         <span id="newIcon" aria-hidden="true" style="display:contents"></span>
-        <span class="new-label">Nova nota</span>
+        <span class="new-label" data-i18n="newNote">Nova nota</span>
         <kbd>Ctrl N</kbd>
       </button>
 
@@ -690,7 +742,7 @@
         <div class="ed-scroll" id="edScroll">
           <div class="ed-inner">
             <input class="ed-title" id="titleInput" type="text" placeholder="Título" maxlength="200"
-                   autocomplete="off" autocapitalize="sentences" aria-label="Título da nota">
+                   autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-label="Título da nota">
             <div class="ed-meta" id="noteMeta"></div>
             <textarea class="ed-body" id="bodyInput" placeholder="Comece a escrever…" spellcheck="true"
                       aria-label="Conteúdo da nota"></textarea>
@@ -699,7 +751,7 @@
 
         <footer class="ed-foot">
           <span id="wordCount"></span>
-          <span class="foot-hint">Salvo automaticamente neste dispositivo</span>
+          <span class="foot-hint" data-i18n="foot.hint">Salvo automaticamente neste dispositivo</span>
         </footer>
       </section>
     </main>
@@ -712,8 +764,8 @@
       <h3 id="modalTitle"></h3>
       <p id="modalText"></p>
       <div class="dialog-actions">
-        <button class="btn ghost" id="modalCancel" type="button">Cancelar</button>
-        <button class="btn danger" id="modalConfirm" type="button">Confirmar</button>
+        <button class="btn ghost" id="modalCancel" type="button" data-i18n="modal.cancel">Cancelar</button>
+        <button class="btn danger" id="modalConfirm" type="button" data-i18n="modal.confirm">Confirmar</button>
       </div>
     </div>
   </div>
@@ -730,7 +782,242 @@
        ============================================================ */
     const STORAGE_KEY = 'notas.v1';
     const THEME_KEY = 'notas.tema';
-    const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const LANG_KEY = 'notas.idioma';
+    const SEED_MIGRATION_KEY = 'notas.semExemplo';
+    const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+    const SUPPORTED_LANGS = ['pt-BR', 'en', 'es'];
+    const LANG_NAMES = { 'pt-BR': 'Português (Brasil)', en: 'English', es: 'Español' };
+    const MONTHS = {
+      'pt-BR': ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+      en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+    };
+
+    // Textos da interface nos três idiomas suportados
+    const I18N = {
+      'pt-BR': {
+        docTitle: 'Notas',
+        metaDesc: 'Notas — um bloco de notas simples e bonito, com salvamento automático.',
+        'aria.list': 'Lista de notas',
+        newNote: 'Nova nota',
+        'search.placeholder': 'Buscar notas…',
+        'search.label': 'Buscar notas',
+        export: 'Exportar backup',
+        import: 'Importar backup',
+        'lang.label': 'Idioma',
+        'empty.list.title': 'Nenhuma nota ainda',
+        'empty.list.text': 'Crie sua primeira nota para começar a escrever.',
+        'empty.search.title': 'Nada encontrado',
+        'empty.search.text': 'Nenhuma nota corresponde a “{q}”.',
+        'list.count.one': '{n} nota',
+        'list.count.other': '{n} notas',
+        'list.result.one': '{n} resultado',
+        'list.result.other': '{n} resultados',
+        'empty.welcome.title': 'Bem-vindo às suas notas',
+        'empty.welcome.text': 'Crie sua primeira nota e comece a escrever. Tudo fica salvo neste dispositivo, automaticamente.',
+        'empty.create': 'Criar nota',
+        'empty.select.title': 'Selecione uma nota',
+        'empty.select.text': 'Escolha uma nota na lista ou crie uma nova para começar a escrever.',
+        'empty.new': 'Nova nota',
+        'editor.label': 'Editor de nota',
+        back: 'Voltar para a lista',
+        'status.saved': 'Salvo',
+        'status.saving': 'Salvando…',
+        'pin.pin': 'Fixar nota no topo',
+        'pin.unpin': 'Desafixar nota',
+        'pinned.title': 'Fixada',
+        'pinned.suffix': ', fixada',
+        'del.label': 'Excluir nota',
+        'title.placeholder': 'Título',
+        'title.label': 'Título da nota',
+        'body.placeholder': 'Comece a escrever…',
+        'body.label': 'Conteúdo da nota',
+        'meta.updated': 'Última edição: {date}',
+        'words.one': '{n} palavra',
+        'words.other': '{n} palavras',
+        'chars.one': '{n} caractere',
+        'chars.other': '{n} caracteres',
+        'foot.hint': 'Salvo automaticamente neste dispositivo',
+        untitled: 'Nota sem título',
+        'modal.cancel': 'Cancelar',
+        'modal.confirm': 'Confirmar',
+        today: 'Hoje',
+        yesterday: 'Ontem',
+        'date.sameYear': '{d} de {m}.',
+        'theme.toLight': 'Usar tema claro',
+        'theme.toDark': 'Usar tema escuro',
+        'toast.saveError': 'Não foi possível salvar neste navegador. As notas ficarão só nesta sessão.',
+        'toast.pinned': 'Nota fixada no topo.',
+        'toast.unpinned': 'Nota desafixada.',
+        'toast.deleted': 'Nota excluída.',
+        'toast.nothingToExport': 'Não há notas para exportar.',
+        'toast.exported.one': '{n} nota exportada.',
+        'toast.exported.other': '{n} notas exportadas.',
+        'toast.backupSaved': 'Backup salvo.',
+        'toast.backupFailed': 'Backup não foi salvo.',
+        'toast.invalidFile': 'Arquivo inválido. Selecione um backup exportado pelo Notas.',
+        'toast.fileTooBig': 'Arquivo muito grande para importar.',
+        'toast.noNotesInFile': 'Nenhuma nota foi encontrada no arquivo.',
+        'toast.imported.one': '{n} nota importada.',
+        'toast.imported.other': '{n} notas importadas.',
+        'toast.saved': 'Suas notas estão salvas.',
+        'dialog.delete.title': 'Excluir nota?',
+        'dialog.delete.text': '“{name}” será excluída permanentemente. Essa ação não pode ser desfeita.',
+        'dialog.delete.confirm': 'Excluir',
+        'dialog.import.title': 'Importar backup?',
+        'dialog.import.text.one': '1 nota será adicionada às suas notas atuais. Nada do que você já tem será apagado.',
+        'dialog.import.text.other': '{n} notas serão adicionadas às suas notas atuais. Nada do que você já tem será apagado.',
+        'dialog.import.confirm': 'Importar',
+      },
+      en: {
+        docTitle: 'Notas',
+        metaDesc: 'Notas — a simple, beautiful notes app with automatic saving.',
+        'aria.list': 'Notes list',
+        newNote: 'New note',
+        'search.placeholder': 'Search notes…',
+        'search.label': 'Search notes',
+        export: 'Export backup',
+        import: 'Import backup',
+        'lang.label': 'Language',
+        'empty.list.title': 'No notes yet',
+        'empty.list.text': 'Create your first note to start writing.',
+        'empty.search.title': 'Nothing found',
+        'empty.search.text': 'No note matches “{q}”.',
+        'list.count.one': '{n} note',
+        'list.count.other': '{n} notes',
+        'list.result.one': '{n} result',
+        'list.result.other': '{n} results',
+        'empty.welcome.title': 'Welcome to your notes',
+        'empty.welcome.text': 'Create your first note and start writing. Everything is saved on this device automatically.',
+        'empty.create': 'Create note',
+        'empty.select.title': 'Select a note',
+        'empty.select.text': 'Pick a note from the list or create a new one to start writing.',
+        'empty.new': 'New note',
+        'editor.label': 'Note editor',
+        back: 'Back to list',
+        'status.saved': 'Saved',
+        'status.saving': 'Saving…',
+        'pin.pin': 'Pin note to top',
+        'pin.unpin': 'Unpin note',
+        'pinned.title': 'Pinned',
+        'pinned.suffix': ', pinned',
+        'del.label': 'Delete note',
+        'title.placeholder': 'Title',
+        'title.label': 'Note title',
+        'body.placeholder': 'Start writing…',
+        'body.label': 'Note content',
+        'meta.updated': 'Last edited: {date}',
+        'words.one': '{n} word',
+        'words.other': '{n} words',
+        'chars.one': '{n} character',
+        'chars.other': '{n} characters',
+        'foot.hint': 'Automatically saved on this device',
+        untitled: 'Untitled note',
+        'modal.cancel': 'Cancel',
+        'modal.confirm': 'Confirm',
+        today: 'Today',
+        yesterday: 'Yesterday',
+        'date.sameYear': '{m} {d}',
+        'theme.toLight': 'Use light theme',
+        'theme.toDark': 'Use dark theme',
+        'toast.saveError': 'Could not save in this browser. Notes will only last for this session.',
+        'toast.pinned': 'Note pinned to top.',
+        'toast.unpinned': 'Note unpinned.',
+        'toast.deleted': 'Note deleted.',
+        'toast.nothingToExport': 'There are no notes to export.',
+        'toast.exported.one': '{n} note exported.',
+        'toast.exported.other': '{n} notes exported.',
+        'toast.backupSaved': 'Backup saved.',
+        'toast.backupFailed': 'Backup was not saved.',
+        'toast.invalidFile': 'Invalid file. Choose a backup exported by Notas.',
+        'toast.fileTooBig': 'File is too large to import.',
+        'toast.noNotesInFile': 'No notes were found in the file.',
+        'toast.imported.one': '{n} note imported.',
+        'toast.imported.other': '{n} notes imported.',
+        'toast.saved': 'Your notes are saved.',
+        'dialog.delete.title': 'Delete note?',
+        'dialog.delete.text': '“{name}” will be permanently deleted. This cannot be undone.',
+        'dialog.delete.confirm': 'Delete',
+        'dialog.import.title': 'Import backup?',
+        'dialog.import.text.one': '1 note will be added to your current notes. Nothing you already have will be erased.',
+        'dialog.import.text.other': '{n} notes will be added to your current notes. Nothing you already have will be erased.',
+        'dialog.import.confirm': 'Import',
+      },
+      es: {
+        docTitle: 'Notas',
+        metaDesc: 'Notas — una app de notas sencilla y bonita, con guardado automático.',
+        'aria.list': 'Lista de notas',
+        newNote: 'Nueva nota',
+        'search.placeholder': 'Buscar notas…',
+        'search.label': 'Buscar notas',
+        export: 'Exportar copia de seguridad',
+        import: 'Importar copia de seguridad',
+        'lang.label': 'Idioma',
+        'empty.list.title': 'Aún no hay notas',
+        'empty.list.text': 'Crea tu primera nota para empezar a escribir.',
+        'empty.search.title': 'No se encontró nada',
+        'empty.search.text': 'Ninguna nota coincide con “{q}”.',
+        'list.count.one': '{n} nota',
+        'list.count.other': '{n} notas',
+        'list.result.one': '{n} resultado',
+        'list.result.other': '{n} resultados',
+        'empty.welcome.title': 'Bienvenido a tus notas',
+        'empty.welcome.text': 'Crea tu primera nota y empieza a escribir. Todo se guarda en este dispositivo automáticamente.',
+        'empty.create': 'Crear nota',
+        'empty.select.title': 'Selecciona una nota',
+        'empty.select.text': 'Elige una nota de la lista o crea una nueva para empezar a escribir.',
+        'empty.new': 'Nueva nota',
+        'editor.label': 'Editor de nota',
+        back: 'Volver a la lista',
+        'status.saved': 'Guardado',
+        'status.saving': 'Guardando…',
+        'pin.pin': 'Fijar nota arriba',
+        'pin.unpin': 'Desanclar nota',
+        'pinned.title': 'Fijada',
+        'pinned.suffix': ', fijada',
+        'del.label': 'Eliminar nota',
+        'title.placeholder': 'Título',
+        'title.label': 'Título de la nota',
+        'body.placeholder': 'Empieza a escribir…',
+        'body.label': 'Contenido de la nota',
+        'meta.updated': 'Última edición: {date}',
+        'words.one': '{n} palabra',
+        'words.other': '{n} palabras',
+        'chars.one': '{n} carácter',
+        'chars.other': '{n} caracteres',
+        'foot.hint': 'Guardado automáticamente en este dispositivo',
+        untitled: 'Nota sin título',
+        'modal.cancel': 'Cancelar',
+        'modal.confirm': 'Confirmar',
+        today: 'Hoy',
+        yesterday: 'Ayer',
+        'date.sameYear': '{d} {m}',
+        'theme.toLight': 'Usar tema claro',
+        'theme.toDark': 'Usar tema oscuro',
+        'toast.saveError': 'No se pudo guardar en este navegador. Las notas solo durarán esta sesión.',
+        'toast.pinned': 'Nota fijada arriba.',
+        'toast.unpinned': 'Nota desanclada.',
+        'toast.deleted': 'Nota eliminada.',
+        'toast.nothingToExport': 'No hay notas para exportar.',
+        'toast.exported.one': '{n} nota exportada.',
+        'toast.exported.other': '{n} notas exportadas.',
+        'toast.backupSaved': 'Copia de seguridad guardada.',
+        'toast.backupFailed': 'No se guardó la copia de seguridad.',
+        'toast.invalidFile': 'Archivo no válido. Selecciona una copia exportada por Notas.',
+        'toast.fileTooBig': 'El archivo es demasiado grande para importar.',
+        'toast.noNotesInFile': 'No se encontró ninguna nota en el archivo.',
+        'toast.imported.one': '{n} nota importada.',
+        'toast.imported.other': '{n} notas importadas.',
+        'toast.saved': 'Tus notas están guardadas.',
+        'dialog.delete.title': '¿Eliminar nota?',
+        'dialog.delete.text': '“{name}” se eliminará permanentemente. Esta acción no se puede deshacer.',
+        'dialog.delete.confirm': 'Eliminar',
+        'dialog.import.title': '¿Importar copia de seguridad?',
+        'dialog.import.text.one': 'Se añadirá 1 nota a tus notas actuales. No se borrará nada de lo que ya tienes.',
+        'dialog.import.text.other': 'Se añadirán {n} notas a tus notas actuales. No se borrará nada de lo que ya tienes.',
+        'dialog.import.confirm': 'Importar',
+      },
+    };
 
     const $ = (sel) => document.querySelector(sel);
 
@@ -752,6 +1039,7 @@
       download: svgWrap('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'),
       upload: svgWrap('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>'),
       arrowLeft: svgWrap('<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'),
+      globe: svgWrap('<circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18z"/>'),
     };
 
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -775,15 +1063,47 @@
       return str.length > max ? str.slice(0, max - 1).trimEnd() + '…' : str;
     }
 
+    /* ============================================================
+       Idioma (i18n)
+       ============================================================ */
+    function t(key, vars) {
+      const dict = I18N[state.lang] || I18N['pt-BR'];
+      let text = dict[key];
+      if (text === undefined) text = I18N['pt-BR'][key];
+      if (text === undefined) return key;
+      if (vars) {
+        for (const k in vars) text = text.split('{' + k + '}').join(String(vars[k]));
+      }
+      return text;
+    }
+
+    // Texto com singular/plural: chaves "<base>.one" e "<base>.other"
+    function tn(base, n) {
+      return t(base + (n === 1 ? '.one' : '.other'), { n });
+    }
+
+    function detectLanguage() {
+      let saved = null;
+      try { saved = localStorage.getItem(LANG_KEY); } catch (err) { /* ignora */ }
+      if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+      const nav = String(navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
+      if (nav.startsWith('pt')) return 'pt-BR';
+      if (nav.startsWith('es')) return 'es';
+      return 'en';
+    }
+
     function formatDate(ts) {
       const d = new Date(ts);
       const now = new Date();
       const dayStart = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
       const diffDays = Math.round((dayStart(now) - dayStart(d)) / 86400000);
       const time = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-      if (diffDays === 0) return `Hoje, ${time}`;
-      if (diffDays === 1) return `Ontem, ${time}`;
-      if (d.getFullYear() === now.getFullYear()) return `${d.getDate()} de ${MESES[d.getMonth()]}.`;
+      if (diffDays === 0) return `${t('today')}, ${time}`;
+      if (diffDays === 1) return `${t('yesterday')}, ${time}`;
+      if (d.getFullYear() === now.getFullYear()) {
+        const months = MONTHS[state.lang] || MONTHS['pt-BR'];
+        return t('date.sameYear', { d: d.getDate(), m: months[d.getMonth()] });
+      }
       return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
     }
 
@@ -795,17 +1115,26 @@
       selectedId: null,
       query: '',
       theme: 'light',
+      lang: 'pt-BR',
     };
 
     let editTimer = null;
     let toastTimer = null;
     let modalResolve = null;
+    let modalReturnFocus = null;
     let storageWarned = false;
+    let dirty = false;
+    let lastPersistAt = 0;
+    let lastListHTML = null;
+    const MAX_SAVE_DELAY = 1200;
+    const searchIndex = new Map();
 
     const mqMobile = window.matchMedia('(max-width: 760px)');
     const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
 
     const els = {
+      app: $('#app'),
+      sidebar: $('#sidebar'),
       noteList: $('#noteList'),
       listEmpty: $('#listEmpty'),
       listScroll: $('#listScroll'),
@@ -814,6 +1143,8 @@
       searchIcon: $('#searchIcon'),
       newBtn: $('#newBtn'),
       newIcon: $('#newIcon'),
+      langBtn: $('#langBtn'),
+      langMenu: $('#langMenu'),
       themeBtn: $('#themeBtn'),
       exportBtn: $('#exportBtn'),
       importBtn: $('#importBtn'),
@@ -871,54 +1202,72 @@
         if (!Array.isArray(data)) return null;
         return data.map(normalizeNote).filter(Boolean);
       } catch (err) {
-        console.warn('Não foi possível ler as notas salvas:', err);
+        console.warn('Failed to read saved notes:', err);
         return null;
       }
     }
 
     function persist() {
+      dirty = false;
+      lastPersistAt = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.notes));
       } catch (err) {
         if (!storageWarned) {
           storageWarned = true;
-          toast('Não foi possível salvar neste navegador. As notas ficarão só nesta sessão.');
+          toast(t('toast.saveError'));
         }
       }
     }
 
-    function seedNotes() {
-      const now = Date.now();
-      return [
-        {
-          id: uid(),
-          pinned: true,
-          createdAt: now,
-          updatedAt: now,
-          title: 'Bem-vindo(a) ao Notas 👋',
-          body: 'Este é um lugar simples e tranquilo para guardar suas ideias, listas e lembretes.\n\n• Tudo é salvo automaticamente neste dispositivo.\n• Use a busca para encontrar qualquer nota rapidinho.\n• Fixe notas importantes no topo com o alfinete.\n• Crie notas novas com “+ Nova nota” ou Ctrl+N.\n\nQuando quiser, apague esta nota — é só usar a lixeira. Bom proveito!',
-        },
-        {
-          id: uid(),
-          pinned: false,
-          createdAt: now - 60000,
-          updatedAt: now - 60000,
-          title: 'Lista de compras',
-          body: '☐ Café\n☐ Pão de queijo\n☐ Frutas da estação\n☐ Leite\n☐ Chocolate 70%',
-        },
-      ];
+    const isBlankNote = (n) => !n.title.trim() && !n.body.trim();
+
+    // Notas de exemplo que vinham embutidas na primeira versão (usadas só para limpar dados antigos)
+    const LEGACY_SEEDS = [
+      {
+        title: 'Bem-vindo(a) ao Notas 👋',
+        body: 'Este é um lugar simples e tranquilo para guardar suas ideias, listas e lembretes.\n\n• Tudo é salvo automaticamente neste dispositivo.\n• Use a busca para encontrar qualquer nota rapidinho.\n• Fixe notas importantes no topo com o alfinete.\n• Crie notas novas com “+ Nova nota” ou Ctrl+N.\n\nQuando quiser, apague esta nota — é só usar a lixeira. Bom proveito!',
+      },
+      {
+        title: 'Lista de compras',
+        body: '☐ Café\n☐ Pão de queijo\n☐ Frutas da estação\n☐ Leite\n☐ Chocolate 70%',
+      },
+    ];
+
+    // Só considera nota de exemplo se ela continuar exatamente como foi criada (sem edições do usuário)
+    function isLegacySeed(n) {
+      return LEGACY_SEEDS.some((s) => n.title === s.title && n.body === s.body);
+    }
+
+    function loadInitialNotes() {
+      const loaded = loadNotes();
+      let notes = (loaded || []).filter((n) => !isBlankNote(n));
+      // O app não vem mais com notas prontas: remove as notas de exemplo intactas de versões antigas
+      try {
+        if (!localStorage.getItem(SEED_MIGRATION_KEY)) {
+          notes = notes.filter((n) => !isLegacySeed(n));
+          localStorage.setItem(SEED_MIGRATION_KEY, '1');
+        }
+      } catch (err) { /* sem localStorage: nada a migrar */ }
+      state.notes = notes;
+      searchIndex.clear();
+      if (loaded !== null && notes.length !== loaded.length) persist();
     }
 
     /* ============================================================
        Tema
        ============================================================ */
+    function updateThemeButton() {
+      const label = state.theme === 'dark' ? t('theme.toLight') : t('theme.toDark');
+      els.themeBtn.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+      els.themeBtn.title = label;
+      els.themeBtn.setAttribute('aria-label', label);
+    }
+
     function applyTheme(theme) {
       state.theme = theme;
       document.documentElement.dataset.theme = theme;
-      els.themeBtn.innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
-      const label = theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro';
-      els.themeBtn.title = label;
-      els.themeBtn.setAttribute('aria-label', label);
+      updateThemeButton();
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', theme === 'dark' ? '#131210' : '#ece6da');
       // No app Android, avisa a parte nativa para combinar as barras do sistema
@@ -951,6 +1300,74 @@
     }
 
     /* ============================================================
+       Idioma: textos estáticos e menu seletor
+       ============================================================ */
+    function applyStaticI18n() {
+      document.documentElement.lang = state.lang;
+      document.title = t('docTitle');
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', t('metaDesc'));
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+
+      els.sidebar.setAttribute('aria-label', t('aria.list'));
+      els.search.placeholder = t('search.placeholder');
+      els.search.setAttribute('aria-label', t('search.label'));
+      els.titleInput.placeholder = t('title.placeholder');
+      els.titleInput.setAttribute('aria-label', t('title.label'));
+      els.bodyInput.placeholder = t('body.placeholder');
+      els.bodyInput.setAttribute('aria-label', t('body.label'));
+      els.editor.setAttribute('aria-label', t('editor.label'));
+      els.backBtn.title = t('back');
+      els.backBtn.setAttribute('aria-label', t('back'));
+      els.delBtn.title = t('del.label');
+      els.delBtn.setAttribute('aria-label', t('del.label'));
+      els.exportBtn.title = t('export');
+      els.exportBtn.setAttribute('aria-label', t('export'));
+      els.importBtn.title = t('import');
+      els.importBtn.setAttribute('aria-label', t('import'));
+      const langLabel = `${t('lang.label')}: ${LANG_NAMES[state.lang]}`;
+      els.langBtn.title = langLabel;
+      els.langBtn.setAttribute('aria-label', langLabel);
+      els.langMenu.setAttribute('aria-label', t('lang.label'));
+    }
+
+    function updateLangMenu() {
+      els.langMenu.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.setAttribute('aria-checked', String(btn.dataset.lang === state.lang));
+      });
+    }
+
+    function openLangMenu() {
+      updateLangMenu();
+      els.langMenu.hidden = false;
+      els.langBtn.setAttribute('aria-expanded', 'true');
+      const current = els.langMenu.querySelector('[aria-checked="true"]') || els.langMenu.querySelector('[data-lang]');
+      if (current) current.focus();
+    }
+
+    function closeLangMenu(refocus = false) {
+      if (els.langMenu.hidden) return;
+      els.langMenu.hidden = true;
+      els.langBtn.setAttribute('aria-expanded', 'false');
+      if (refocus) els.langBtn.focus();
+    }
+
+    function setLanguage(code) {
+      if (!I18N[code] || code === state.lang) return;
+      flushEdit();
+      state.lang = code;
+      try { localStorage.setItem(LANG_KEY, code); } catch (err) { /* ignora */ }
+      applyStaticI18n();
+      updateThemeButton();
+      updateLangMenu();
+      lastListHTML = null;
+      renderAll();
+    }
+
+    /* ============================================================
        Seleção / ordenação
        ============================================================ */
     const currentNote = () => state.notes.find((n) => n.id === state.selectedId) || null;
@@ -959,11 +1376,21 @@
       return [...state.notes].sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || (b.updatedAt - a.updatedAt));
     }
 
+    // Cache do texto normalizado para busca (só é calculado quando há busca ativa)
+    function searchTextFor(note) {
+      let text = searchIndex.get(note.id);
+      if (text === undefined) {
+        text = normText(note.title + ' ' + note.body);
+        searchIndex.set(note.id, text);
+      }
+      return text;
+    }
+
     function visibleNotes() {
       const all = sortedNotes();
       const q = normText(state.query.trim());
       if (!q) return all;
-      return all.filter((n) => normText(n.title + ' ' + n.body).includes(q));
+      return all.filter((n) => searchTextFor(n).includes(q));
     }
 
     /* ============================================================
@@ -971,18 +1398,19 @@
        ============================================================ */
     function noteItemHTML(note) {
       const active = note.id === state.selectedId;
-      const title = note.title.trim() || 'Nota sem título';
+      const title = note.title.trim() || t('untitled');
       const bodyTrim = note.body.trim();
       const snippet = truncate(bodyTrim.replace(/\s+/g, ' '), 140);
+      const label = title + (note.pinned ? t('pinned.suffix') : '');
       return (
         `<li class="note-item${active ? ' active' : ''}" data-id="${escapeHTML(note.id)}" role="button" tabindex="0"` +
-        ` aria-current="${active ? 'true' : 'false'}" aria-label="${escapeHTML(title)}">` +
+        ` aria-current="${active ? 'true' : 'false'}" aria-label="${escapeHTML(label)}">` +
           `<div class="ni-top">` +
             `<span class="ni-title">${escapeHTML(title)}</span>` +
-            (note.pinned ? `<span class="ni-pin" title="Fixada">${ICONS.pinFilled}</span>` : '') +
+            (note.pinned ? `<span class="ni-pin" title="${escapeHTML(t('pinned.title'))}">${ICONS.pinFilled}</span>` : '') +
           `</div>` +
           (snippet ? `<p class="ni-snippet">${escapeHTML(snippet)}</p>` : '') +
-          `<div class="ni-date">${formatDate(note.updatedAt)}</div>` +
+          `<div class="ni-date">${escapeHTML(formatDate(note.updatedAt))}</div>` +
         `</li>`
       );
     }
@@ -993,13 +1421,26 @@
       const items = visibleNotes();
       const prevScroll = els.listScroll.scrollTop;
 
-      els.noteList.innerHTML = items.map(noteItemHTML).join('');
+      // Mantém o foco do teclado no item da lista depois de recriar o HTML
+      const activeEl = document.activeElement;
+      const focusedId = activeEl && activeEl.classList && activeEl.classList.contains('note-item')
+        ? activeEl.dataset.id : null;
+
+      const html = items.map(noteItemHTML).join('');
+      if (html !== lastListHTML) {
+        els.noteList.innerHTML = html;
+        lastListHTML = html;
+        if (focusedId) {
+          const again = [...els.noteList.children].find((li) => li.dataset.id === focusedId);
+          if (again) again.focus();
+        }
+      }
       els.listScroll.scrollTop = prevScroll;
 
       if (query) {
-        els.listMeta.textContent = `${items.length} ${items.length === 1 ? 'resultado' : 'resultados'}`;
+        els.listMeta.textContent = tn('list.result', items.length);
       } else {
-        els.listMeta.textContent = total ? `${total} ${total === 1 ? 'nota' : 'notas'}` : '';
+        els.listMeta.textContent = total ? tn('list.count', total) : '';
       }
 
       const noItems = items.length === 0;
@@ -1007,33 +1448,32 @@
       els.noteList.hidden = noItems;
       if (noItems) {
         els.listEmpty.innerHTML = total === 0
-          ? `${ICONS.feather}<strong>Nenhuma nota ainda</strong><span>Crie sua primeira nota para começar a escrever.</span>`
-          : `${ICONS.search}<strong>Nada encontrado</strong><span>Nenhuma nota corresponde a “${escapeHTML(query)}”.</span>`;
+          ? `${ICONS.feather}<strong>${escapeHTML(t('empty.list.title'))}</strong><span>${escapeHTML(t('empty.list.text'))}</span>`
+          : `${ICONS.search}<strong>${escapeHTML(t('empty.search.title'))}</strong><span>${escapeHTML(t('empty.search.text', { q: query }))}</span>`;
       }
     }
 
     function setStatus(kind) {
       const saving = kind === 'saving';
       els.saveStatus.classList.toggle('saving', saving);
-      els.statusText.textContent = saving ? 'Salvando…' : 'Salvo';
+      els.statusText.textContent = t(saving ? 'status.saving' : 'status.saved');
     }
 
     function updateMetaLine() {
       const note = currentNote();
       if (!note) return;
-      els.noteMeta.textContent = `Última edição: ${formatDate(note.updatedAt)}`;
+      els.noteMeta.textContent = t('meta.updated', { date: formatDate(note.updatedAt) });
     }
 
     function updateCounts(note) {
       const trimmed = note.body.trim();
       const words = trimmed ? trimmed.split(/\s+/).length : 0;
       const chars = note.body.length;
-      els.wordCount.textContent =
-        `${words} ${words === 1 ? 'palavra' : 'palavras'} · ${chars} ${chars === 1 ? 'caractere' : 'caracteres'}`;
+      els.wordCount.textContent = `${tn('words', words)} · ${tn('chars', chars)}`;
     }
 
     function updatePinButton(note) {
-      const label = note.pinned ? 'Desafixar nota' : 'Fixar nota no topo';
+      const label = t(note.pinned ? 'pin.unpin' : 'pin.pin');
       els.pinBtn.innerHTML = note.pinned ? ICONS.pinFilled : ICONS.pin;
       els.pinBtn.classList.toggle('active', note.pinned);
       els.pinBtn.title = label;
@@ -1055,11 +1495,9 @@
         els.editor.dataset.id = '';
         els.emptyState.hidden = false;
         const hasNotes = state.notes.length > 0;
-        els.emptyTitle.textContent = hasNotes ? 'Selecione uma nota' : 'Bem-vindo às suas notas';
-        els.emptyText.textContent = hasNotes
-          ? 'Escolha uma nota na lista ou crie uma nova para começar a escrever.'
-          : 'Crie sua primeira nota e comece a escrever. Tudo fica salvo neste dispositivo, automaticamente.';
-        els.emptyNewBtn.textContent = hasNotes ? 'Nova nota' : 'Criar nota';
+        els.emptyTitle.textContent = t(hasNotes ? 'empty.select.title' : 'empty.welcome.title');
+        els.emptyText.textContent = t(hasNotes ? 'empty.select.text' : 'empty.welcome.text');
+        els.emptyNewBtn.textContent = t(hasNotes ? 'empty.new' : 'empty.create');
         return;
       }
 
@@ -1098,11 +1536,29 @@
         setStatus('saved');
         updateMetaLine();
       }
+      if (dirty) persist();
+    }
+
+    // Remove a nota atual se ela ainda estiver em branco (nada foi digitado)
+    function dropBlankCurrent() {
+      const note = currentNote();
+      if (!note || !isBlankNote(note)) return false;
+      state.notes = state.notes.filter((n) => n.id !== note.id);
+      searchIndex.delete(note.id);
+      state.selectedId = null;
+      persist();
+      return true;
     }
 
     function selectNote(id) {
       if (!state.notes.some((n) => n.id === id)) return;
-      flushEdit();
+      if (id !== state.selectedId) {
+        flushEdit();
+        dropBlankCurrent();
+        if (!state.notes.some((n) => n.id === id)) return; // era a própria nota em branco
+      } else {
+        flushEdit();
+      }
       state.selectedId = id;
       if (mqMobile.matches) document.body.classList.add('editing');
       renderList();
@@ -1111,6 +1567,18 @@
 
     function newNote() {
       flushEdit();
+      const cur = currentNote();
+      if (cur && isBlankNote(cur)) {
+        // Já existe uma nota em branco aberta: reaproveita em vez de criar outra
+        state.query = '';
+        els.search.value = '';
+        state.selectedId = cur.id;
+        document.body.classList.add('editing');
+        renderAll();
+        els.titleInput.focus();
+        return;
+      }
+      dropBlankCurrent();
       const now = Date.now();
       const note = { id: uid(), title: '', body: '', pinned: false, createdAt: now, updatedAt: now };
       state.notes.push(note);
@@ -1126,6 +1594,7 @@
 
     function goBack() {
       flushEdit();
+      if (dropBlankCurrent()) renderAll();
       document.body.classList.remove('editing');
     }
 
@@ -1135,15 +1604,20 @@
       note.title = els.titleInput.value;
       note.body = els.bodyInput.value;
       note.updatedAt = Date.now();
-      persist();
+      dirty = true;
+      searchIndex.delete(note.id); // recalculado sob demanda na próxima busca
 
       autoGrow();
       updateCounts(note);
       setStatus('saving');
 
+      // Enquanto digita, salva no máximo a cada 1,2 s; ao pausar, salva em 0,38 s
+      if (Date.now() - lastPersistAt >= MAX_SAVE_DELAY) persist();
+
       if (editTimer !== null) clearTimeout(editTimer);
       editTimer = setTimeout(() => {
         editTimer = null;
+        persist();
         setStatus('saved');
         updateMetaLine();
         renderList();
@@ -1158,7 +1632,7 @@
       persist();
       updatePinButton(note);
       renderList();
-      toast(note.pinned ? 'Nota fixada no topo.' : 'Nota desafixada.');
+      toast(t(note.pinned ? 'toast.pinned' : 'toast.unpinned'));
     }
 
     async function deleteCurrent() {
@@ -1166,12 +1640,13 @@
       if (!note) return;
       flushEdit();
 
-      const name = truncate(note.title.trim() || 'Nota sem título', 48);
+      const name = truncate(note.title.trim() || t('untitled'), 48);
       const confirmed = await confirmDialog({
-        title: 'Excluir nota?',
-        text: `“${name}” será excluída permanentemente. Essa ação não pode ser desfeita.`,
-        confirmLabel: 'Excluir',
+        title: t('dialog.delete.title'),
+        text: t('dialog.delete.text', { name }),
+        confirmLabel: t('dialog.delete.confirm'),
         danger: true,
+        returnFocus: els.delBtn,
       });
       if (!confirmed) return;
       if (!state.notes.some((n) => n.id === note.id)) return; // já removida
@@ -1181,11 +1656,12 @@
       const neighborId = visible[idx + 1] || visible[idx - 1] || null;
 
       state.notes = state.notes.filter((n) => n.id !== note.id);
+      searchIndex.delete(note.id);
       persist();
       state.selectedId = neighborId;
       if (mqMobile.matches) document.body.classList.remove('editing');
       renderAll();
-      toast('Nota excluída.');
+      toast(t('toast.deleted'));
     }
 
     /* ============================================================
@@ -1193,7 +1669,7 @@
        ============================================================ */
     function exportNotes() {
       if (!state.notes.length) {
-        toast('Não há notas para exportar.');
+        toast(t('toast.nothingToExport'));
         return;
       }
       const payload = {
@@ -1223,36 +1699,41 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      toast(`${state.notes.length} ${state.notes.length === 1 ? 'nota exportada' : 'notas exportadas'}.`);
+      toast(tn('toast.exported', state.notes.length));
     }
 
     // Chamado pelo app Android quando o usuário termina (ou cancela) de escolher onde salvar o backup
     window.__notasOnBackupResult = (ok) => {
-      toast(ok ? 'Backup salvo.' : 'Backup não foi salvo.');
+      toast(t(ok ? 'toast.backupSaved' : 'toast.backupFailed'));
     };
 
     async function importFile(file) {
+      if (file.size > MAX_IMPORT_BYTES) {
+        toast(t('toast.fileTooBig'));
+        return;
+      }
       let list;
       try {
         const data = JSON.parse(await file.text());
         list = Array.isArray(data) ? data : data && data.notes;
-        if (!Array.isArray(list)) throw new Error('formato inválido');
+        if (!Array.isArray(list)) throw new Error('invalid format');
       } catch (err) {
-        toast('Arquivo inválido. Selecione um backup exportado pelo Notas.');
+        toast(t('toast.invalidFile'));
         return;
       }
 
       const incoming = list.map(normalizeNote).filter(Boolean);
       if (!incoming.length) {
-        toast('Nenhuma nota foi encontrada no arquivo.');
+        toast(t('toast.noNotesInFile'));
         return;
       }
 
       const ok = await confirmDialog({
-        title: 'Importar backup?',
-        text: `${incoming.length} ${incoming.length === 1 ? 'nota será adicionada' : 'notas serão adicionadas'} às suas notas atuais. Nada do que você já tem será apagado.`,
-        confirmLabel: 'Importar',
+        title: t('dialog.import.title'),
+        text: tn('dialog.import.text', incoming.length),
+        confirmLabel: t('dialog.import.confirm'),
         danger: false,
+        returnFocus: els.importBtn,
       });
       if (!ok) return;
 
@@ -1263,17 +1744,21 @@
         ids.add(n.id);
         state.notes.push(n);
       }
+      searchIndex.clear();
       persist();
       renderAll();
-      toast(`${incoming.length} ${incoming.length === 1 ? 'nota importada' : 'notas importadas'}.`);
+      toast(tn('toast.imported', incoming.length));
     }
 
     /* ============================================================
        Modal de confirmação
        ============================================================ */
-    function confirmDialog({ title, text, confirmLabel = 'Confirmar', danger = false }) {
+    function confirmDialog({ title, text, confirmLabel = t('modal.confirm'), danger = false, returnFocus = null }) {
       return new Promise((resolve) => {
         modalResolve = resolve;
+        const focused = document.activeElement;
+        const fallback = focused && typeof focused.focus === 'function' ? focused : null;
+        modalReturnFocus = returnFocus || fallback;
         els.modalIcon.innerHTML = danger ? ICONS.trash : ICONS.upload;
         els.modalTitle.textContent = title;
         els.modalText.textContent = text;
@@ -1281,6 +1766,8 @@
         els.modalConfirm.className = 'btn ' + (danger ? 'danger' : 'primary');
         els.modal.classList.toggle('danger', danger);
         els.modal.hidden = false;
+        els.app.inert = true;
+        els.app.setAttribute('aria-hidden', 'true');
         requestAnimationFrame(() => els.modal.classList.add('open'));
         els.modalCancel.focus();
       });
@@ -1291,6 +1778,13 @@
       const resolve = modalResolve;
       modalResolve = null;
       els.modal.classList.remove('open');
+      els.app.inert = false;
+      els.app.removeAttribute('aria-hidden');
+      const target = modalReturnFocus;
+      modalReturnFocus = null;
+      if (target && document.contains(target) && !target.closest('[hidden]')) {
+        try { target.focus(); } catch (err) { /* ignora */ }
+      }
       setTimeout(() => {
         if (!modalResolve) els.modal.hidden = true;
       }, 190);
@@ -1320,11 +1814,57 @@
         if (li) selectNote(li.dataset.id);
       });
       els.noteList.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
         const li = e.target.closest('.note-item');
         if (!li) return;
-        e.preventDefault();
-        selectNote(li.dataset.id);
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectNote(li.dataset.id);
+          return;
+        }
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+          const items = [...els.noteList.querySelectorAll('.note-item')];
+          const idx = items.indexOf(li);
+          let next = null;
+          if (e.key === 'ArrowDown') next = items[Math.min(idx + 1, items.length - 1)];
+          else if (e.key === 'ArrowUp') next = items[Math.max(idx - 1, 0)];
+          else if (e.key === 'Home') next = items[0];
+          else next = items[items.length - 1];
+          if (next && next !== li) {
+            e.preventDefault();
+            next.focus();
+          }
+        }
+      });
+
+      // Idioma (menu seletor)
+      els.langBtn.addEventListener('click', () => {
+        if (els.langMenu.hidden) openLangMenu();
+        else closeLangMenu(true);
+      });
+      els.langMenu.addEventListener('click', (e) => {
+        const item = e.target.closest('[data-lang]');
+        if (!item) return;
+        const code = item.dataset.lang;
+        closeLangMenu();
+        if (code !== state.lang) setLanguage(code);
+        els.langBtn.focus();
+      });
+      els.langMenu.addEventListener('keydown', (e) => {
+        const items = [...els.langMenu.querySelectorAll('[data-lang]')];
+        const idx = items.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const step = e.key === 'ArrowDown' ? 1 : -1;
+          items[(idx + step + items.length) % items.length].focus();
+        } else if (e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          items[e.key === 'Home' ? 0 : items.length - 1].focus();
+        } else if (e.key === 'Tab') {
+          closeLangMenu();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!els.langMenu.hidden && !e.target.closest('.lang-wrap')) closeLangMenu();
       });
 
       // Busca
@@ -1380,11 +1920,36 @@
       els.modal.addEventListener('click', (e) => {
         if (e.target === els.modal) closeModal(false);
       });
+      // Mantém o foco do teclado dentro do diálogo (Tab / Shift+Tab)
+      els.modal.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab' || !modalResolve) return;
+        const first = els.modalCancel;
+        const last = els.modalConfirm;
+        const active = document.activeElement;
+        if (e.shiftKey) {
+          if (active === first || !els.modal.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !els.modal.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
 
       // Atalhos de teclado
       document.addEventListener('keydown', (e) => {
         const mod = e.ctrlKey || e.metaKey;
         const key = (e.key || '').toLowerCase();
+
+        // Com um modal aberto, só Escape funciona (o foco fica preso no diálogo)
+        if (modalResolve) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeModal(false);
+          }
+          return;
+        }
 
         if (mod && !e.altKey && key === 'n') {
           e.preventDefault();
@@ -1402,13 +1967,13 @@
           flushEdit();
           persist();
           setStatus('saved');
-          toast('Suas notas estão salvas.');
+          toast(t('toast.saved'));
           return;
         }
         if (e.key === 'Escape') {
-          if (modalResolve) {
+          if (!els.langMenu.hidden) {
             e.preventDefault();
-            closeModal(false);
+            closeLangMenu(true);
             return;
           }
           if (mqMobile.matches && document.body.classList.contains('editing')) {
@@ -1422,6 +1987,11 @@
       window.addEventListener('resize', () => {
         if (!els.editor.hidden) autoGrow();
       });
+      const onMobileChange = (e) => {
+        if (!e.matches) document.body.classList.remove('editing');
+      };
+      if (mqMobile.addEventListener) mqMobile.addEventListener('change', onMobileChange);
+      else if (mqMobile.addListener) mqMobile.addListener(onMobileChange);
 
       // Salva estado pendente ao sair
       window.addEventListener('pagehide', flushEdit);
@@ -1429,9 +1999,10 @@
         if (document.visibilityState === 'hidden') flushEdit();
       });
 
-      // Botão "voltar" do Android: fecha modal/editor antes de sair do app
+      // Botão "voltar" do Android: fecha menu/modal/editor antes de sair do app
       window.__notasHandleBack = () => {
         if (modalResolve) { closeModal(false); return true; }
+        if (!els.langMenu.hidden) { closeLangMenu(true); return true; }
         if (document.body.classList.contains('editing')) { goBack(); return true; }
         return false;
       };
@@ -1445,22 +2016,20 @@
       els.brandBadge.innerHTML = ICONS.feather;
       els.newIcon.innerHTML = ICONS.plus;
       els.searchIcon.innerHTML = ICONS.search;
+      els.langBtn.innerHTML = ICONS.globe;
       els.exportBtn.innerHTML = ICONS.download;
       els.importBtn.innerHTML = ICONS.upload;
       els.emptyIcon.innerHTML = ICONS.feather;
       els.backBtn.innerHTML = ICONS.arrowLeft;
       els.delBtn.innerHTML = ICONS.trash;
 
+      state.lang = detectLanguage();
+      applyStaticI18n();
+      updateLangMenu();
       initTheme();
 
-      // Notas
-      const loaded = loadNotes();
-      if (loaded === null) {
-        state.notes = seedNotes();
-        persist();
-      } else {
-        state.notes = loaded;
-      }
+      // Notas (o app começa vazio; nenhuma nota de exemplo embutida)
+      loadInitialNotes();
 
       // No desktop, abre a primeira nota automaticamente
       const first = sortedNotes()[0];

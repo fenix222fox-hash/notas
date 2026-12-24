@@ -1,7 +1,7 @@
 {
   "name": "Notas",
   "short_name": "Notas",
-  "description": "Bloco de notas simples e bonito, com salvamento automático e busca.",
+  "description": "Bloco de notas simples, bonito e offline, com salvamento automático, busca e interface em português, inglês e espanhol.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",

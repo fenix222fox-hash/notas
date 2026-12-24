@@ -3,8 +3,8 @@ plugins {
 }
 
 // A versão pode ser sobrescrita pela linha de comando: ./gradlew assembleRelease -PappVersion=1.2.0 -PappVersionCode=3
-def appVersion = (findProperty('appVersion') ?: '1.0.0').toString()
-def appVersionCode = (findProperty('appVersionCode') ?: '1').toString().toInteger()
+def appVersion = (findProperty('appVersion') ?: '1.0.1').toString()
+def appVersionCode = (findProperty('appVersionCode') ?: '2').toString().toInteger()
 
 android {
     namespace 'com.fenix222fox.notas'

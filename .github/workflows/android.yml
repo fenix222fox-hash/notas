@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versão do app (ex.: 1.0.0)'
+        description: 'Versão do app (ex.: 1.0.1)'
         required: true
-        default: '1.0.0'
+        default: '1.0.1'
       version_code:
         description: 'versionCode (número inteiro, sempre crescente)'
         required: true
-        default: '1'
+        default: '2'
       publish:
         description: 'Publicar o APK em uma Release do GitHub?'
         type: boolean
@@ -29,7 +29,7 @@ jobs:
 
     env:
       APP_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
-      APP_VERSION_CODE: ${{ github.event_name == 'workflow_dispatch' && inputs.version_code || '1' }}
+      APP_VERSION_CODE: ${{ github.event_name == 'workflow_dispatch' && inputs.version_code || github.run_number }}
 
     steps:
       - name: Baixar o código
@@ -98,6 +98,8 @@ jobs:
           APK pronto para instalar em celulares Android 7.0 ou superior.
 
           - **100% offline** e **sem nenhuma permissão**: as notas ficam só no seu aparelho.
+          - Interface em **português, inglês e espanhol** (detecta o idioma do sistema e pode ser trocada no menu 🌐).
+          - O app começa vazio, sem notas de exemplo embutidas.
           - Ao instalar, o Android pode pedir para permitir a instalação de apps de fontes desconhecidas — é normal para apps fora da Play Store.
           - Para atualizar, instale por cima de uma versão anterior (mesma assinatura).
           EOF
