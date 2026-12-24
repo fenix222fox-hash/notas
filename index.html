@@ -615,6 +615,16 @@
       *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
     }
   </style>
+  <script>
+    /* Aplica o tema antes da primeira pintura para evitar "flash" de tema errado */
+    (function () {
+      try {
+        var t = localStorage.getItem('notas.tema');
+        if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -911,6 +921,12 @@
       els.themeBtn.setAttribute('aria-label', label);
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', theme === 'dark' ? '#131210' : '#ece6da');
+      // No app Android, avisa a parte nativa para combinar as barras do sistema
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.setTheme === 'function') {
+          window.AndroidBridge.setTheme(theme);
+        }
+      } catch (err) { /* fora do app Android */ }
     }
 
     function initTheme() {
@@ -1186,18 +1202,34 @@
         exportedAt: new Date().toISOString(),
         notes: state.notes,
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const json = JSON.stringify(payload, null, 2);
+      const d = new Date();
+      const filename = `notas-backup-${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.json`;
+
+      // Dentro do app Android usa o seletor de arquivos nativo (no WebView, download por blob não funciona)
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveBackup === 'function') {
+        try {
+          window.AndroidBridge.saveBackup(filename, json);
+          return;
+        } catch (err) { /* segue para o download comum */ }
+      }
+
+      const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const d = new Date();
       a.href = url;
-      a.download = `notas-backup-${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.json`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
       toast(`${state.notes.length} ${state.notes.length === 1 ? 'nota exportada' : 'notas exportadas'}.`);
     }
+
+    // Chamado pelo app Android quando o usuário termina (ou cancela) de escolher onde salvar o backup
+    window.__notasOnBackupResult = (ok) => {
+      toast(ok ? 'Backup salvo.' : 'Backup não foi salvo.');
+    };
 
     async function importFile(file) {
       let list;
@@ -1374,7 +1406,7 @@
           return;
         }
         if (e.key === 'Escape') {
-          if (!els.modal.hidden) {
+          if (modalResolve) {
             e.preventDefault();
             closeModal(false);
             return;
@@ -1396,6 +1428,13 @@
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') flushEdit();
       });
+
+      // Botão "voltar" do Android: fecha modal/editor antes de sair do app
+      window.__notasHandleBack = () => {
+        if (modalResolve) { closeModal(false); return true; }
+        if (document.body.classList.contains('editing')) { goBack(); return true; }
+        return false;
+      };
     }
 
     /* ============================================================

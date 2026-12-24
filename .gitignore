@@ -7,4 +7,20 @@ Thumbs.db
 # Editores
 .vscode/
 .idea/
+*.iml
 *.swp
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.kotlin/
+.kotlin/
+
+# Saídas de build
+dist/
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+// A versão pode ser sobrescrita pela linha de comando: ./gradlew assembleRelease -PappVersion=1.2.0 -PappVersionCode=3
+def appVersion = (findProperty('appVersion') ?: '1.0.0').toString()
+def appVersionCode = (findProperty('appVersionCode') ?: '1').toString().toInteger()
+
+android {
+    namespace 'com.fenix222fox.notas'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'com.fenix222fox.notas'
+        minSdk 24
+        targetSdk 34
+        versionCode appVersionCode
+        versionName appVersion
+    }
+
+    signingConfigs {
+        // Chave pública do projeto (documentada no README): serve só para assinar as
+        // atualizações deste app, que não tem servidor, conta ou dados sensíveis.
+        release {
+            storeFile rootProject.file('keystore/notas-release.jks')
+            storePassword 'notas-release'
+            keyAlias 'notas'
+            keyPassword 'notas-release'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

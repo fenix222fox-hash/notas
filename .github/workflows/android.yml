@@ -1,0 +1,106 @@
+name: Build APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão do app (ex.: 1.0.0)'
+        required: true
+        default: '1.0.0'
+      version_code:
+        description: 'versionCode (número inteiro, sempre crescente)'
+        required: true
+        default: '1'
+      publish:
+        description: 'Publicar o APK em uma Release do GitHub?'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    name: Gerar APK
+    runs-on: ubuntu-latest
+
+    env:
+      APP_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+      APP_VERSION_CODE: ${{ github.event_name == 'workflow_dispatch' && inputs.version_code || '1' }}
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar plataforma e build-tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" > /dev/null
+
+      - name: Normalizar versão
+        run: |
+          V="${APP_VERSION#v}"
+          echo "APP_VERSION=$V" >> "$GITHUB_ENV"
+          echo "Versão: $V (código $APP_VERSION_CODE)"
+
+      - name: Sincronizar arquivos web
+        run: bash scripts/sync-web.sh
+
+      - name: Gerar APK de release
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace \
+            -PappVersion="$APP_VERSION" -PappVersionCode="$APP_VERSION_CODE"
+
+      - name: Conferir e renomear APK
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          ls -lh "$APK"
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          "$BT/apksigner" verify --verbose --print-certs "$APK" | head -12
+          "$BT/aapt2" dump badging "$APK" | head -8
+          mkdir -p dist
+          cp "$APK" "dist/notas-${APP_VERSION}.apk"
+          echo "APK: dist/notas-${APP_VERSION}.apk"
+
+      - name: Salvar APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: notas-${{ env.APP_VERSION }}
+          path: dist/notas-${{ env.APP_VERSION }}.apk
+          if-no-files-found: error
+
+      - name: Publicar release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${APP_VERSION}"
+          ASSET="dist/notas-${APP_VERSION}.apk"
+          NOTES=$(cat <<'EOF'
+          ## Notas
+
+          APK pronto para instalar em celulares Android 7.0 ou superior.
+
+          - **100% offline** e **sem nenhuma permissão**: as notas ficam só no seu aparelho.
+          - Ao instalar, o Android pode pedir para permitir a instalação de apps de fontes desconhecidas — é normal para apps fora da Play Store.
+          - Para atualizar, instale por cima de uma versão anterior (mesma assinatura).
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
+          else
+            gh release create "$TAG" "$ASSET" --target "$GITHUB_SHA" --title "Notas ${APP_VERSION}" --notes "$NOTES"
+          fi
+          echo "Release: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${TAG}"

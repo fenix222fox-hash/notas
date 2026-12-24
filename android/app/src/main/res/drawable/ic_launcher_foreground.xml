@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Folha de papel -->
+    <path
+        android:fillColor="#FFFFFAF2"
+        android:pathData="M44,32 L64,32 A5,5 0 0 1 69,37 L69,67 A5,5 0 0 1 64,72 L44,72 A5,5 0 0 1 39,67 L39,37 A5,5 0 0 1 44,32 Z" />
+
+    <!-- Linha de destaque -->
+    <path
+        android:strokeColor="#FFE58A52"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:pathData="M46,41.5 L62,41.5" />
+
+    <!-- Linhas de texto -->
+    <path
+        android:strokeColor="#FFEAD6C5"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M46,49.5 L62,49.5 M46,56.5 L62,56.5 M46,63.5 L54,63.5" />
+
+    <!-- Selo com "+" -->
+    <path
+        android:fillColor="#FFB34A1B"
+        android:pathData="M67,58 A9,9 0 1 1 67,76 A9,9 0 1 1 67,58 Z" />
+    <path
+        android:strokeColor="#FFFFFAF2"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M67,62.8 L67,71.2 M62.8,67 L71.2,67" />
+</vector>

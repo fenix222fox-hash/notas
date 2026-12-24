@@ -1,0 +1,4 @@
+// Plugins declarados aqui e aplicados no módulo :app
+plugins {
+    id 'com.android.application' version '8.13.2' apply false
+}
